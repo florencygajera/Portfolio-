@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Florency Gajera | Creative Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --secondary: #22d3ee;
+      --dark: #020617;
+      --light: #f8fafc;
+      --glass: rgba(255,255,255,0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    /* ===== STICKY NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(2,6,23,0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+    }
+    .nav-logo { font-weight: 700; font-size: 1.3rem; color: var(--secondary); }
+    .nav-links { list-style: none; display: flex; gap: 25px; }
+    .nav-links a { text-decoration: none; color: var(--light); font-weight: 500; }
+    #themeToggle { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--secondary); }
+
+    body {
+      background: linear-gradient(120deg, #020617, #0f172a);
+      color: var(--light);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* ===== PARTICLE BACKGROUND ===== */
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      max-width: 900px;
+    }
+
+    .profile-pic {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 25px;
+      border: 4px solid rgba(255,255,255,0.4);
+      box-shadow: 0 0 60px rgba(34,211,238,0.7);
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 25px rgba(99,102,241,.6); }
+      to { box-shadow: 0 0 60px rgba(34,211,238,.9); }
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 25px 0;
+      font-size: 1.2rem;
+      color: #cbd5f5;
+    }
+
+    .hero a {
+      display: inline-block;
+      margin: 10px;
+      padding: 14px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--dark);
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .hero a:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(99,102,241,.6);
+    }
+
+    section {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all .8s ease;
+
+      max-width: 1100px;
+      margin: auto;
+      padding: 100px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      margin-bottom: 40px;
+      text-align: center;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      padding: 30px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.1);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      background: #020617;
+      border-top: 1px solid rgba(255,255,255,.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    footer a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      h2 { font-size: 2rem; }
+    }
+
+    /* ===== BACK TO TOP BUTTON ===== */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #020617;
+      font-size: 22px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 40px rgba(99,102,241,.6);
+      z-index: 999;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+
+    #backToTop:hover {
+      transform: translateY(-6px) scale(1.05);
+    }
+      h2 { font-size: 2rem; }
+    }
+  
+    /* ===== MODAL ===== */
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); z-index:2000; }
+    .modal-content { background:#020617; padding:40px; margin:10% auto; max-width:500px; border-radius:20px; }
+
+    /* ===== LIGHT MODE ===== */
+    body.light { background: linear-gradient(120deg, #f8fafc, #e5e7eb); color:#020617; }
+    body.light .card { background: rgba(0,0,0,0.05); }
+  
+    /* ===== CHATBOT ===== */
+    .chatbot {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 320px;
+      background: #020617;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.7);
+      display: none;
+      flex-direction: column;
+      z-index: 3000;
+      overflow: hidden;
+    }
+    .chatbot-header {
+      padding: 15px;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      color: #020617;
+      font-weight: 600;
+    }
+    .chatbot-messages {
+      padding: 15px;
+      height: 260px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+    .bot { color: #22d3ee; margin-bottom: 10px; }
+    .user { color: #f8fafc; margin-bottom: 10px; text-align: right; }
+    .chatbot-input {
+      display: flex;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .chatbot-input input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      background: #020617;
+      color: #f8fafc;
+    }
+    .chatbot-input button {
+      padding: 10px 15px;
+      border: none;
+      cursor: pointer;
+      background: var(--secondary);
+      color: #020617;
+    }
+
+    #chatToggle {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #020617;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: 0 15px 40px rgba(99,102,241,.6);
+      z-index: 3000;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">FG</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button id="themeToggle">🌙</button>
+</nav>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="hero">
+    <img src="IMG_5144.JPG" alt="Florency Gajera" class="profile-pic" />
+    <h1>Florency Gajera</h1>
+    <p>BCA Student • Software Developer • AI & ML Enthusiast<br>
+       Building intelligent, immersive, and scalable digital experiences.</p>
+    <a href="#projects">View Projects</a>
+    <a href="resume.pdf" download>Download Resume</a>
+  </div>
+</header>
+
+<section>
+  <h2>About Me</h2>
+  <div class="grid">
+    <div class="card">
+      <p>
+        I am a BCA student passionate about AI, software engineering, and immersive technologies.
+        I enjoy creating intelligent systems that merge creativity with scalable engineering.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="grid">
+    <div class="card"><h3>Programming</h3><p>Python, Java, C, Dart</p></div>
+    <div class="card"><h3>Web & Front-End</h3><p>React, Flutter, HTML, CSS, JavaScript, WordPress</p></div>
+    <div class="card"><h3>AI / ML</h3><p>NLP, Transformers, ChatGPT API</p></div>
+    <div class="card"><h3>Tools & Databases</h3><p>MySQL, GitHub, Unity</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Featured Projects</h2>
+  <div class="grid">
+    <div class="card project" onclick="openModal('Metaverse AI Platform','AI avatars with STT, LLMs, emotion inference & Unity.')"><h3>Metaverse AI Platform</h3><p>AI avatars with STT, LLMs, emotion inference & Unity.</p></div>
+    <div class="card project" onclick="openModal('AI Food Chatbot','NLP-powered food recommendation chatbot.')"><h3>AI Food Chatbot</h3><p>NLP-powered food recommendation chatbot.</p></div>
+    <div class="card project" onclick="openModal('IoT Cloud Systems','Smart sensors with dashboards and live analytics.')"><h3>IoT Cloud Systems</h3><p>Smart sensors with dashboards and live analytics.</p></div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="grid">
+    <div class="card"><h3>SaiKet Systems – Java Development Intern</h3><p>Developed and optimized Java-based backend modules; improved performance through debugging and refactoring.</p></div>
+    <div class="card"><h3>Navodita Infotech – Java Intern</h3><p>Strengthened Java fundamentals, OOP concepts, and backend application development.</p></div>
+    <div class="card"><h3>Cognifyz Technologies – Front-End Intern</h3><p>Built responsive interfaces using React; enhanced UX accessibility and performance.</p></div>
+  </div>
+</section>
+
+<section id="research">
+  <h2>Research & Publications</h2>
+  <div class="grid">
+    <div class="card"><h3>International Journal Publication</h3><p>Co-author of “Effects of Alcohol-Based Sanitizers on Living Cells and the Amelioration by Black Tea Extract”, published in IJARESM (Nov 2023).</p></div>
+  </div>
+</section>
+
+<section id="interests">
+  <h2>Interests</h2>
+  <div class="grid">
+    <div class="card"><p>Artificial Intelligence & Machine Learning (NLP, LLMs, Chatbots), Metaverse & AR/VR Technologies, Software Engineering & Scalable System Design, Front-End Development, Cloud Computing & IoT Integrations, AI in Healthcare & Sustainability, Open-Source Contribution, Public Speaking & Anchoring.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="grid">
+    <div class="card"><p>Email: <a href="mailto:florencygajera003@gmail.com">florencygajera003@gmail.com</a><br>Location: Ahmedabad, Gujarat, India<br>LinkedIn & GitHub available below.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Florency Gajera</p>
+  <a href="https://linkedin.com/in/florencygajera">LinkedIn</a>
+  <a href="https://github.com/florencygajera">GitHub</a>
+</footer>
+
+<!-- CHATBOT -->
+<div class="chatbot" id="chatbot">
+  <div class="chatbot-header">Ask about Florency 🤖</div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="bot">Hi! I can tell you about Florency’s skills, projects, research, or contact details.</div>
+  </div>
+  <div class="chatbot-input">
+    <input id="chatInput" placeholder="Ask something..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<button id="chatToggle">🤖</button>
+
+<!-- PROJECT MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span onclick="closeModal()">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<button id="backToTop" title="Back to top">↑</button>
+
+<script>
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  function init() {
+    particles = Array.from({ length: 80 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2 + 1,
+      dx: (Math.random() - 0.5) * 0.5,
+      dy: (Math.random() - 0.5) * 0.5
+    }));
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.x += p.dx;
+      p.y += p.dy;
+      if (p.x < 0 || p.x > w) p.dx *= -1;
+      if (p.y < 0 || p.y > h) p.dy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(99,102,241,0.6)';
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', resize);
+  resize(); init(); animate();
+
+  // ===== SCROLL REVEAL =====
+  const sections = document.querySelectorAll('section');
+  const reveal = () => sections.forEach(sec => {
+    if (sec.getBoundingClientRect().top < window.innerHeight - 100) sec.style.opacity = 1, sec.style.transform = 'translateY(0)';
+  });
+  window.addEventListener('scroll', reveal); reveal();
+
+  // ===== THEME TOGGLE =====
+  document.getElementById('themeToggle').onclick = () => document.body.classList.toggle('light');
+
+  // ===== PROJECT MODAL =====
+  function openModal(title, desc){ modal.style.display='block'; modalTitle.textContent=title; modalDesc.textContent=desc; }
+  function closeModal(){ modal.style.display='none'; }
+
+  // ===== AI CHATBOT (DEMO) =====
+  // ===== LIVE CHATBOT (RULE-BASED DEMO) =====
+  const chatbot = document.getElementById('chatbot');
+  const chatToggle = document.getElementById('chatToggle');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+
+  chatToggle.onclick = () => chatbot.style.display = chatbot.style.display === 'flex' ? 'none' : 'flex';
+
+  function botReply(msg) {
+    msg = msg.toLowerCase();
+    if (msg.includes('skill')) return 'Florency works with Python, Java, React, AI/ML, NLP, and ChatGPT APIs.';
+    if (msg.includes('project')) return 'Projects include Metaverse AI Platform, AI Food Chatbot, and IoT Cloud Systems.';
+    if (msg.includes('research')) return 'Florency is a published co-author in IJARESM (Nov 2023).';
+    if (msg.includes('contact') || msg.includes('email')) return 'You can contact Florency at florencygajera003@gmail.com';
+    if (msg.includes('location')) return 'Florency is based in Ahmedabad, Gujarat, India.';
+    return 'Ask me about skills, projects, research, or contact details.';
+  }
+
+  function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    chatMessages.innerHTML += `<div class="user">${text}</div>`;
+    chatInput.value = '';
+    setTimeout(() => {
+      chatMessages.innerHTML += `<div class="bot">${botReply(text)}</div>`;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 600);
+  }
+
+  chatInput.addEventListener('keydown', e => e.key === 'Enter' && sendMessage());
+
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
